@@ -30,6 +30,45 @@
         .task-title { font-size: 16px; font-weight: 600; margin: 0 0 4px 0; }
         .task-description { color: #6b7280; margin: 0; font-size: 14px; }
         .empty-state { color: #9ca3af; text-align: center; margin-top: 60px; }
+        .edit-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #374151;
+            white-space: nowrap;
+            align-self: center;
+        }
+        .edit-btn:hover { background-color: #f9fafb; }
+        dialog {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            min-width: 320px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        dialog::backdrop { background: rgba(0,0,0,0.4); }
+        dialog h2 { margin: 0 0 16px 0; font-size: 16px; }
+        dialog label { display: block; margin-bottom: 6px; font-size: 14px; color: #374151; }
+        dialog select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        dialog .modal-actions { display: flex; justify-content: flex-end; }
+        dialog .close-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
@@ -47,6 +86,40 @@
             <p class="task-title" th:text="${task.title}">Task title</p>
             <p class="task-description" th:text="${task.description}">Description</p>
         </div>
+        <button class="edit-btn"
+                th:data-id="${task.id}"
+                th:data-title="${task.title}"
+                th:data-priority="${task.priority}"
+                onclick="openEditModal(this)">Edit</button>
     </div>
+
+    <!-- Shared edit modal -->
+    <dialog id="edit-modal">
+        <h2 id="modal-title">Edit Task</h2>
+        <form id="priority-form" method="post">
+            <label for="priority-select">Priority</label>
+            <select id="priority-select" name="priority" onchange="this.form.submit()">
+                <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}">MEDIUM</option>
+            </select>
+            <div class="modal-actions">
+                <button type="button" class="close-btn" onclick="document.getElementById('edit-modal').close()">Close</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        function openEditModal(btn) {
+            var id = btn.getAttribute('data-id');
+            var title = btn.getAttribute('data-title');
+            var priority = btn.getAttribute('data-priority');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('priority-form').action = '/tasks/' + id + '/priority';
+            var select = document.getElementById('priority-select');
+            for (var i = 0; i < select.options.length; i++) {
+                select.options[i].selected = (select.options[i].value === priority);
+            }
+            document.getElementById('edit-modal').showModal();
+        }
+    </script>
 </body>
 </html>

@@ -3,9 +3,12 @@
 - Package root: com.jiraexample.loopscript
 - Domain models go in: src/main/java/com/jiraexample/loopscript/domain/
 - Repositories go in: src/main/java/com/jiraexample/loopscript/repository/
+- Controllers go in: src/main/java/com/jiraexample/loopscript/controller/
+- Thymeleaf templates go in: src/main/resources/templates/
 - JPA DDL is auto-managed via spring.jpa.hibernate.ddl-auto=update (no Flyway)
 - Quality check command: .\mvnw.cmd test (exit 0 = pass)
 - prd.json is located at scripts/prd.json (not scripts/ralph/prd.json)
+- DataLoader.java seeds sample data on startup (only if DB is empty)
 
 # Ralph Progress Log
 Started: Thu Jun 25 21:29:37 IST 2026
@@ -22,4 +25,17 @@ Started: Thu Jun 25 21:29:37 IST 2026
   - JPA hibernate.ddl-auto=update handles schema generation; no Flyway needed
   - H2Dialect does not need explicit configuration (Spring Boot auto-detects it)
   - The @SpringBootTest contextLoads test validates the full Spring context including JPA
+---
+
+## 2026-06-25 21:36 - US-002
+- Added spring-boot-starter-thymeleaf dependency to pom.xml
+- Created TaskController (GET /) that loads all tasks and renders tasks.html
+- Created tasks.html Thymeleaf template with task cards showing colored priority badges (red=HIGH, yellow=MEDIUM, gray=LOW)
+- Created DataLoader.java to seed 3 sample tasks on startup (HIGH/MEDIUM/LOW) if DB is empty
+- Files changed: pom.xml, controller/TaskController.java, resources/templates/tasks.html, DataLoader.java
+- **Learnings for future iterations:**
+  - Spring Boot 4.1.0 uses spring-boot-starter-thymeleaf with Thymeleaf 3.1.5 (thymeleaf-spring6 integration)
+  - Priority badge CSS class is applied with th:classappend="'priority-' + ${task.priority}" — this appends to the static class
+  - No browser testing tools available; manual browser verification needed at http://localhost:8080/
+  - DataLoader uses CommandLineRunner; guard with taskRepository.count() == 0 to avoid duplicate seeding
 ---

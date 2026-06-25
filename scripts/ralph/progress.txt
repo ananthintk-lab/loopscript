@@ -1,3 +1,25 @@
+## Codebase Patterns
+- This is a Spring Boot 4.1.0 / Java 21 project using JPA + H2 in-memory database
+- Package root: com.jiraexample.loopscript
+- Domain models go in: src/main/java/com/jiraexample/loopscript/domain/
+- Repositories go in: src/main/java/com/jiraexample/loopscript/repository/
+- JPA DDL is auto-managed via spring.jpa.hibernate.ddl-auto=update (no Flyway)
+- Quality check command: .\mvnw.cmd test (exit 0 = pass)
+- prd.json is located at scripts/prd.json (not scripts/ralph/prd.json)
+
 # Ralph Progress Log
 Started: Thu Jun 25 21:29:37 IST 2026
+---
+
+## 2026-06-25 21:32 - US-001
+- Implemented Task entity with Priority enum (HIGH/MEDIUM/LOW, default MEDIUM)
+- Added H2 database dependency to pom.xml
+- Created TaskRepository with findByPriority query method
+- Configured H2 in-memory datasource in application.properties
+- Files changed: pom.xml, application.properties, domain/Priority.java, domain/Task.java, repository/TaskRepository.java
+- **Learnings for future iterations:**
+  - Project had no database driver initially — H2 needed to be added as a runtime dep
+  - JPA hibernate.ddl-auto=update handles schema generation; no Flyway needed
+  - H2Dialect does not need explicit configuration (Spring Boot auto-detects it)
+  - The @SpringBootTest contextLoads test validates the full Spring context including JPA
 ---

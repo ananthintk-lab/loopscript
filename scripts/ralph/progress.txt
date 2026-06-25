@@ -27,6 +27,20 @@ Started: Thu Jun 25 21:29:37 IST 2026
   - The @SpringBootTest contextLoads test validates the full Spring context including JPA
 ---
 
+## 2026-06-25 21:48 - US-003
+- Added POST /tasks/{id}/priority endpoint to TaskController
+- Added Priority.values() to model so Thymeleaf can render the dropdown options
+- Added Edit button on each task card with data-id, data-title, data-priority attributes
+- Added shared <dialog> modal with priority <select> that auto-submits on change (onchange="this.form.submit()")
+- JavaScript openEditModal() sets form action, pre-selects current priority, and opens the dialog
+- Files changed: controller/TaskController.java, resources/templates/tasks.html
+- **Learnings for future iterations:**
+  - HTML <dialog> element with showModal() works well for lightweight modals; no extra CSS framework needed
+  - Pass enum values via model.addAttribute("priorities", Priority.values()) to avoid hardcoding in Thymeleaf
+  - For "saves immediately on selection change" pattern: onchange="this.form.submit()" on <select> works
+  - No browser testing tools available; manual browser verification needed at http://localhost:8080/
+---
+
 ## 2026-06-25 21:36 - US-002
 - Added spring-boot-starter-thymeleaf dependency to pom.xml
 - Created TaskController (GET /) that loads all tasks and renders tasks.html

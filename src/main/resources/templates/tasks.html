@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Tasks</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .task-card {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .priority-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .priority-HIGH  { background-color: #fee2e2; color: #b91c1c; }
+        .priority-MEDIUM { background-color: #fef9c3; color: #854d0e; }
+        .priority-LOW   { background-color: #f3f4f6; color: #6b7280; }
+        .task-info { flex: 1; }
+        .task-title { font-size: 16px; font-weight: 600; margin: 0 0 4px 0; }
+        .task-description { color: #6b7280; margin: 0; font-size: 14px; }
+        .empty-state { color: #9ca3af; text-align: center; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <h1>Tasks</h1>
+
+    <div th:if="${#lists.isEmpty(tasks)}" class="empty-state">
+        <p>No tasks found.</p>
+    </div>
+
+    <div th:each="task : ${tasks}" class="task-card">
+        <span class="priority-badge"
+              th:classappend="'priority-' + ${task.priority}"
+              th:text="${task.priority}">MEDIUM</span>
+        <div class="task-info">
+            <p class="task-title" th:text="${task.title}">Task title</p>
+            <p class="task-description" th:text="${task.description}">Description</p>
+        </div>
+    </div>
+</body>
+</html>

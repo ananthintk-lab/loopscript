@@ -53,3 +53,16 @@ Started: Thu Jun 25 21:29:37 IST 2026
   - No browser testing tools available; manual browser verification needed at http://localhost:8080/
   - DataLoader uses CommandLineRunner; guard with taskRepository.count() == 0 to avoid duplicate seeding
 ---
+
+## 2026-06-25 21:53 - US-004
+- Added optional `filter` request param to GET / in TaskController; uses existing findByPriority() when param is set
+- Added `currentFilter` model attribute (null when no filter, Priority.name() string when active)
+- Added filter dropdown bar above task list in tasks.html; uses GET form + onchange submit for URL param persistence
+- Updated empty state to show "No tasks match the selected priority." vs "No tasks found." based on currentFilter
+- Files changed: controller/TaskController.java, resources/templates/tasks.html
+- **Learnings for future iterations:**
+  - For URL-param-persistent filters: use a GET form with onchange="this.form.submit()" — no JavaScript routing needed
+  - th:selected="${p.name() == currentFilter}" compares enum .name() string to model string attribute reliably
+  - Invalid filter values are silently ignored (fallback to findAll) — no 400 error thrown
+  - No browser testing tools available; manual browser verification needed at http://localhost:8080/
+---
